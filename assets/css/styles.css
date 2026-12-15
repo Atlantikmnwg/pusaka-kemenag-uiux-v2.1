@@ -241,6 +241,12 @@ button:disabled {
   border-color: var(--calendar-red-border);
 }
 
+.badge-today {
+  background-color: var(--calendar-today-bg);
+  color: var(--calendar-today-text);
+  border-color: var(--calendar-today-border);
+}
+
 /* ==========================================================================
    Site Header & Navigation
    ========================================================================== */
@@ -2228,7 +2234,8 @@ select.form-input,
 
 .cal-dot-religious,
 .cal-dot-general,
-.cal-dot-red {
+.cal-dot-red,
+.cal-dot-today {
   width: 7px;
   height: 7px;
   border-radius: var(--radius-full);
@@ -2245,6 +2252,10 @@ select.form-input,
 
 .cal-dot-red {
   background-color: var(--calendar-red-text);
+}
+
+.cal-dot-today {
+  background-color: var(--calendar-today-border);
 }
 
 .cal-day-tag {
@@ -2272,6 +2283,11 @@ select.form-input,
   color: var(--status-danger-text);
 }
 
+.cal-day-tag.is-today-tag {
+  background-color: var(--calendar-today-badge-bg);
+  color: var(--calendar-today-badge-text);
+}
+
 @media (min-width: 640px) {
   .cal-day-tag {
     display: block;
@@ -2296,8 +2312,26 @@ select.form-input,
   border-color: var(--calendar-red-border);
 }
 
-.cal-day-cell.is-today {
-  box-shadow: inset 0 0 0 2px var(--border-strong);
+/* Persistent subtle highlight for Today even when another date is selected */
+.cal-day-cell.is-today:not(.is-selected) {
+  background-color: var(--calendar-today-bg);
+  border-color: var(--calendar-today-border);
+  box-shadow: inset 0 0 0 1px var(--calendar-today-border);
+}
+
+.cal-day-cell.is-today:not(.is-selected):not(.is-sunday):not(.is-red-date) .cal-day-num {
+  color: var(--calendar-today-text);
+}
+
+.cal-day-cell.is-today:not(.is-selected):hover {
+  background-color: var(--calendar-today-bg);
+  border-color: var(--calendar-today-text);
+}
+
+.cal-day-cell.is-today.is-red-date:not(.is-selected) {
+  background-color: var(--calendar-red-bg);
+  border-color: var(--calendar-today-border);
+  box-shadow: inset 0 0 0 1px var(--calendar-today-border);
 }
 
 /* Selected State 1: Tanggal Biasa (tanpa acara & bukan tanggal merah) */
@@ -2342,6 +2376,11 @@ select.form-input,
   color: var(--calendar-religious-selected-bg);
 }
 
+.cal-day-cell.is-selected .cal-day-tag.is-today-tag {
+  background-color: var(--calendar-neutral-selected-text);
+  color: var(--calendar-neutral-selected-bg);
+}
+
 .cal-day-cell.has-general-event.is-selected .cal-day-tag {
   background-color: var(--calendar-general-selected-tag-bg);
   color: var(--calendar-general-selected-tag-text);
@@ -2360,7 +2399,8 @@ select.form-input,
 
 .cal-day-cell.is-selected .cal-dot-religious,
 .cal-day-cell.is-selected .cal-dot-general,
-.cal-day-cell.is-selected .cal-dot-red {
+.cal-day-cell.is-selected .cal-dot-red,
+.cal-day-cell.is-selected .cal-dot-today {
   background-color: currentColor;
 }
 

@@ -43,6 +43,24 @@ import {
 const savedCityId = localStorage.getItem('pusaka-default-city') || 'jakarta';
 const initialCity = INDONESIAN_CITIES.find((c) => c.id === savedCityId) || INDONESIAN_CITIES[0];
 
+function getTodayCalendarInfo() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const day = now.getDate();
+  const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const inRange = CALENDAR_YEARS.includes(year);
+  return {
+    year: inRange ? year : 2026,
+    month: inRange ? month : 11,
+    day,
+    dateKey,
+    inRange
+  };
+}
+
+const initialToday = getTodayCalendarInfo();
+
 const state = {
   cityId: initialCity.id,
   coords: {
@@ -62,9 +80,9 @@ const state = {
   serviceKeyword: '',
   calendarScope: 'all',
   calendarFaith: 'all',
-  calendarYear: 2026,
-  calendarMonth: 11,
-  selectedDate: '2026-12-25',
+  calendarYear: initialToday.year,
+  calendarMonth: initialToday.month,
+  selectedDate: initialToday.inRange ? initialToday.dateKey : '2026-12-25',
   activeNavSection: 'beranda',
   lastFocusedEl: null
 };
@@ -1317,12 +1335,14 @@ function renderCalendarGrid(filteredEvents) {
     cells.push('<div class="cal-day-empty" aria-hidden="true"></div>');
   }
 
+  const todayInfo = getTodayCalendarInfo();
+
   for (let day = 1; day <= daysInMonth; day += 1) {
     const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     const dayOfWeek = new Date(year, month, day).getDay();
     const isSunday = dayOfWeek === 0;
     const dayEvents = eventsByDate.get(dateKey) || [];
-    const isToday = dateKey === '2026-12-02';
+    const isToday = dateKey === todayInfo.dateKey;
     const isSelected = dateKey === state.selectedDate;
     const hasRedDate = dayEvents.some((e) => e.isRedDate);
     const hasReligious = dayEvents.some((e) => e.scope === 'keagamaan' && !e.isRedDate);
@@ -1339,8 +1359,8 @@ function renderCalendarGrid(filteredEvents) {
     if (isSelected) classes.push('is-selected');
 
     const dotsHtml =
-      dayEvents.length > 0
-        ? `<span class="cal-day-dots" aria-hidden="true">${hasRedDate ? '<span class="cal-dot-red"></span>' : ''}${hasReligious ? '<span class="cal-dot-religious"></span>' : ''}${hasGeneral ? '<span class="cal-dot-general"></span>' : ''}</span>`
+      isToday || dayEvents.length > 0
+        ? `<span class="cal-day-dots" aria-hidden="true">${isToday ? '<span class="cal-dot-today"></span>' : ''}${hasRedDate ? '<span class="cal-dot-red"></span>' : ''}${hasReligious ? '<span class="cal-dot-religious"></span>' : ''}${hasGeneral ? '<span class="cal-dot-general"></span>' : ''}</span>`
         : '';
 
     const tagClass = firstEv
@@ -1352,9 +1372,12 @@ function renderCalendarGrid(filteredEvents) {
       : '';
     const tagHtml = firstEv
       ? `<span class="cal-day-tag ${tagClass}">${escapeHtml(firstEv.shortLabel)}</span>`
-      : '';
+      : isToday
+        ? '<span class="cal-day-tag is-today-tag">Hari ini</span>'
+        : '';
 
     const ariaParts = [formatDateReadable(dateKey)];
+    if (isToday) ariaParts.push('Hari Ini');
     if (isSunday) ariaParts.push('Hari Minggu');
     if (dayEvents.length > 0) {
       ariaParts.push(dayEvents.map((e) => e.title).join(', '));
@@ -1368,6 +1391,7 @@ function renderCalendarGrid(filteredEvents) {
         data-cal-date="${dateKey}"
         aria-label="${escapeHtml(ariaText)}"
         aria-pressed="${String(isSelected)}"
+        ${isToday ? 'aria-current="date"' : ''}
       >
         <span class="cal-day-top">
           <span class="cal-day-num tabular-nums">${day}</span>
@@ -1406,6 +1430,7 @@ function renderCalendarDetailAndList(filteredEvents) {
     const selectedEvents = filteredEvents.filter((ev) => ev.date === state.selectedDate);
     const [selY, selM, selD] = state.selectedDate.split('-').map(Number);
     const isSelectedSunday = new Date(selY, selM - 1, selD).getDay() === 0;
+    const isSelectedToday = state.selectedDate === getTodayCalendarInfo().dateKey;
     const selHasRed = selectedEvents.some((ev) => ev.isRedDate) || isSelectedSunday;
     const selHasReligious = !selHasRed && selectedEvents.some((ev) => ev.scope === 'keagamaan');
     const selHasGeneral = !selHasRed && !selHasReligious && selectedEvents.some((ev) => ev.scope === 'umum');
@@ -1427,6 +1452,7 @@ function renderCalendarDetailAndList(filteredEvents) {
       detailEl.innerHTML = `
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;">
           <span class="${dateBadgeClass}">${escapeHtml(formatDateReadable(state.selectedDate))}</span>
+          ${isSelectedToday ? '<span class="badge badge-today">Hari Ini</span>' : ''}
           ${isSelectedSunday ? '<span class="badge badge-danger">Tanggal Merah : Akhir Pekan (Minggu)</span>' : ''}
         </div>
         <strong style="font-family: var(--font-heading); font-size: var(--text-base); color: var(--text-primary);">Tidak ada agenda ${escapeHtml(filterContextText)} pada tanggal ini</strong>
@@ -1438,6 +1464,7 @@ function renderCalendarDetailAndList(filteredEvents) {
       detailEl.innerHTML = `
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;">
           <span class="${dateBadgeClass}">${escapeHtml(formatDateReadable(state.selectedDate))}</span>
+          ${isSelectedToday ? '<span class="badge badge-today">Hari Ini</span>' : ''}
           ${isSelectedSunday ? '<span class="badge badge-danger">Hari Minggu</span>' : ''}
         </div>
         ${selectedEvents
@@ -1596,9 +1623,10 @@ function renderCalendarAndUpdates() {
   });
 
   qs('#cal-today-btn')?.addEventListener('click', () => {
-    state.calendarYear = 2026;
-    state.calendarMonth = 11;
-    state.selectedDate = '2026-12-02';
+    const today = getTodayCalendarInfo();
+    state.calendarYear = today.year;
+    state.calendarMonth = today.month;
+    state.selectedDate = today.inRange ? today.dateKey : `${today.year}-${String(today.month + 1).padStart(2, '0')}-01`;
     renderCalendarAll();
   });
 

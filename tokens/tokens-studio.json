@@ -13,8 +13,13 @@
         "950": { "value": "#042B27", "type": "color", "description": "Dark brand-on-primary text" }
       },
       "indigo": {
+        "50": { "value": "#EEF0FE", "type": "color", "description": "Light calendar today subtle surface" },
+        "200": { "value": "#C7CCFA", "type": "color", "description": "Dark calendar today text" },
+        "300": { "value": "#A5AEF7", "type": "color", "description": "Dark calendar today badge fill" },
+        "400": { "value": "#818CF8", "type": "color", "description": "Dark calendar today border" },
         "500": { "value": "#6470E7", "type": "color", "description": "Official Pusaka logo secondary indigo" },
-        "700": { "value": "#434EC7", "type": "color", "description": "Deep indigo accent" }
+        "700": { "value": "#434EC7", "type": "color", "description": "Deep indigo accent & light today badge" },
+        "950": { "value": "#1A1F47", "type": "color", "description": "Dark calendar today subtle surface" }
       },
       "slate": {
         "50": { "value": "#F6FAF9", "type": "color", "description": "Light page background & lightText base" },
@@ -186,7 +191,12 @@
       "generalSelectedTagText": { "value": "{color.amber.800}", "type": "color", "description": "Tag pill text inside selected general event cell" },
       "neutralSelectedBg": { "value": "{color.slate.700}", "type": "color", "description": "Selected regular date cell background (10.35:1)" },
       "neutralSelectedText": { "value": "{color.white}", "type": "color", "description": "Selected regular date cell text" },
-      "neutralSelectedRing": { "value": "{color.slate.700}", "type": "color", "description": "Selected regular date cell ring" }
+      "neutralSelectedRing": { "value": "{color.slate.700}", "type": "color", "description": "Selected regular date cell ring" },
+      "todayBg": { "value": "{color.indigo.50}", "type": "color", "description": "Persistent subtle highlight fill for today cell" },
+      "todayBorder": { "value": "{color.indigo.500}", "type": "color", "description": "Persistent border for today cell" },
+      "todayText": { "value": "{color.indigo.700}", "type": "color", "description": "Today cell date number text (5.88:1)" },
+      "todayBadgeBg": { "value": "{color.indigo.700}", "type": "color", "description": "Today indicator pill fill (6.66:1)" },
+      "todayBadgeText": { "value": "{color.white}", "type": "color", "description": "Today indicator pill text" }
     },
     "border": {
       "subtle": { "value": "{color.teal.100}", "type": "color", "description": "Default card & divider border" },
@@ -279,7 +289,12 @@
       "generalSelectedTagText": { "value": "{color.amber.400}", "type": "color" },
       "neutralSelectedBg": { "value": "{color.slate.200}", "type": "color" },
       "neutralSelectedText": { "value": "{color.deep.950}", "type": "color" },
-      "neutralSelectedRing": { "value": "{color.slate.300}", "type": "color" }
+      "neutralSelectedRing": { "value": "{color.slate.300}", "type": "color" },
+      "todayBg": { "value": "{color.indigo.950}", "type": "color" },
+      "todayBorder": { "value": "{color.indigo.400}", "type": "color" },
+      "todayText": { "value": "{color.indigo.200}", "type": "color" },
+      "todayBadgeBg": { "value": "{color.indigo.300}", "type": "color" },
+      "todayBadgeText": { "value": "{color.deep.950}", "type": "color" }
     },
     "border": {
       "subtle": { "value": "{color.deep.700}", "type": "color" },

@@ -15,8 +15,13 @@
   --p-teal-800: #08584E;
   --p-teal-950: #042B27;
 
+  --p-indigo-50: #EEF0FE;
+  --p-indigo-200: #C7CCFA;
+  --p-indigo-300: #A5AEF7;
+  --p-indigo-400: #818CF8;
   --p-indigo-500: #6470E7;
   --p-indigo-700: #434EC7;
+  --p-indigo-950: #1A1F47;
 
   --p-slate-50: #F6FAF9;
   --p-slate-100: #ECF4F2;
@@ -138,6 +143,11 @@
   --calendar-neutral-selected-bg: var(--p-slate-700);
   --calendar-neutral-selected-text: var(--p-white);
   --calendar-neutral-selected-ring: var(--p-slate-700);
+  --calendar-today-bg: var(--p-indigo-50);
+  --calendar-today-border: var(--p-indigo-500);
+  --calendar-today-text: var(--p-indigo-700);
+  --calendar-today-badge-bg: var(--p-indigo-700);
+  --calendar-today-badge-text: var(--p-white);
 
   --border-subtle: var(--p-teal-100);
   --border-strong: var(--p-slate-500);
@@ -227,6 +237,11 @@
   --calendar-neutral-selected-bg: var(--p-slate-200);
   --calendar-neutral-selected-text: var(--p-deep-950);
   --calendar-neutral-selected-ring: var(--p-slate-300);
+  --calendar-today-bg: var(--p-indigo-950);
+  --calendar-today-border: var(--p-indigo-400);
+  --calendar-today-text: var(--p-indigo-200);
+  --calendar-today-badge-bg: var(--p-indigo-300);
+  --calendar-today-badge-text: var(--p-deep-950);
 
   --border-subtle: var(--p-deep-700);
   --border-strong: var(--p-slate-500);

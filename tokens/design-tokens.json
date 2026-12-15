@@ -26,8 +26,13 @@
         "950": "#042B27"
       },
       "indigo": {
+        "50": "#EEF0FE",
+        "200": "#C7CCFA",
+        "300": "#A5AEF7",
+        "400": "#818CF8",
         "500": "#6470E7",
-        "700": "#434EC7"
+        "700": "#434EC7",
+        "950": "#1A1F47"
       },
       "slate": {
         "50": "#F6FAF9",
@@ -152,6 +157,11 @@
       "calendarNeutralSelectedBg": "{primitive.color.slate.700}",
       "calendarNeutralSelectedText": "{primitive.color.white}",
       "calendarNeutralSelectedRing": "{primitive.color.slate.700}",
+      "calendarTodayBg": "{primitive.color.indigo.50}",
+      "calendarTodayBorder": "{primitive.color.indigo.500}",
+      "calendarTodayText": "{primitive.color.indigo.700}",
+      "calendarTodayBadgeBg": "{primitive.color.indigo.700}",
+      "calendarTodayBadgeText": "{primitive.color.white}",
       "borderSubtle": "{primitive.color.teal.100}",
       "borderStrong": "{primitive.color.slate.500}",
       "focusRing": "#0C6F62",
@@ -206,6 +216,11 @@
       "calendarNeutralSelectedBg": "{primitive.color.slate.200}",
       "calendarNeutralSelectedText": "{primitive.color.deep.950}",
       "calendarNeutralSelectedRing": "{primitive.color.slate.300}",
+      "calendarTodayBg": "{primitive.color.indigo.950}",
+      "calendarTodayBorder": "{primitive.color.indigo.400}",
+      "calendarTodayText": "{primitive.color.indigo.200}",
+      "calendarTodayBadgeBg": "{primitive.color.indigo.300}",
+      "calendarTodayBadgeText": "{primitive.color.deep.950}",
       "borderSubtle": "{primitive.color.deep.700}",
       "borderStrong": "{primitive.color.slate.500}",
       "focusRing": "#42D7BE",
