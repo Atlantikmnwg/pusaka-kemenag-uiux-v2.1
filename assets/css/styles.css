@@ -2187,9 +2187,23 @@ select.form-input,
   }
 }
 
-.cal-day-cell:hover {
-  border-color: var(--brand-primary);
+.cal-day-cell:not(.is-selected):hover {
+  border-color: var(--border-strong);
   background-color: var(--surface-subtle);
+}
+
+.cal-day-cell.has-religious-event:not(.is-selected):hover {
+  border-color: var(--calendar-religious-selected-bg);
+}
+
+.cal-day-cell.has-general-event:not(.is-selected):hover {
+  border-color: var(--calendar-general-selected-bg);
+}
+
+.cal-day-cell.is-sunday:not(.is-selected):hover,
+.cal-day-cell.is-red-date:not(.is-selected):hover {
+  border-color: var(--calendar-red-selected-bg);
+  background-color: var(--calendar-red-bg);
 }
 
 .cal-day-top {
@@ -2264,7 +2278,11 @@ select.form-input,
   }
 }
 
-.cal-day-cell.has-event {
+.cal-day-cell.has-general-event {
+  border-color: var(--accent-warm-text);
+}
+
+.cal-day-cell.has-religious-event {
   border-color: var(--brand-primary);
 }
 
@@ -2282,32 +2300,68 @@ select.form-input,
   box-shadow: inset 0 0 0 2px var(--border-strong);
 }
 
-.cal-day-cell.is-selected,
-.cal-day-cell.is-selected.is-red-date {
-  background-color: var(--brand-primary);
-  border-color: var(--brand-primary);
-  color: var(--brand-on-primary);
-  box-shadow: 0 0 0 2px var(--focus-ring);
+/* Selected State 1: Tanggal Biasa (tanpa acara & bukan tanggal merah) */
+.cal-day-cell.is-selected {
+  background-color: var(--calendar-neutral-selected-bg);
+  border-color: var(--calendar-neutral-selected-bg);
+  color: var(--calendar-neutral-selected-text);
+  box-shadow: 0 0 0 2px var(--calendar-neutral-selected-ring);
+}
+
+/* Selected State 2: Hari Besar Umum / Nasional (non-tanggal merah) */
+.cal-day-cell.has-general-event.is-selected {
+  background-color: var(--calendar-general-selected-bg);
+  border-color: var(--calendar-general-selected-bg);
+  color: var(--calendar-general-selected-text);
+  box-shadow: 0 0 0 2px var(--calendar-general-selected-ring);
+}
+
+/* Selected State 3: Hari Besar Keagamaan (non-tanggal merah) */
+.cal-day-cell.has-religious-event.is-selected {
+  background-color: var(--calendar-religious-selected-bg);
+  border-color: var(--calendar-religious-selected-bg);
+  color: var(--calendar-religious-selected-text);
+  box-shadow: 0 0 0 2px var(--calendar-religious-selected-ring);
+}
+
+/* Selected State 4: Tanggal Merah (Libur Nasional, Cuti Bersama, & Hari Minggu) */
+.cal-day-cell.is-sunday.is-selected,
+.cal-day-cell.is-red-date.is-selected {
+  background-color: var(--calendar-red-selected-bg);
+  border-color: var(--calendar-red-selected-bg);
+  color: var(--calendar-red-selected-text);
+  box-shadow: 0 0 0 2px var(--calendar-red-selected-ring);
 }
 
 .cal-day-cell.is-selected .cal-day-num {
-  color: var(--brand-on-primary);
+  color: currentColor;
 }
 
 .cal-day-cell.is-selected .cal-day-tag {
-  background-color: var(--brand-on-primary);
-  color: var(--brand-primary);
+  background-color: var(--calendar-religious-selected-text);
+  color: var(--calendar-religious-selected-bg);
 }
 
-.cal-day-cell.is-selected .cal-day-tag.is-red {
-  background-color: var(--brand-on-primary);
-  color: var(--calendar-red-text);
+.cal-day-cell.has-general-event.is-selected .cal-day-tag {
+  background-color: var(--calendar-general-selected-tag-bg);
+  color: var(--calendar-general-selected-tag-text);
+}
+
+.cal-day-cell.has-religious-event.is-selected .cal-day-tag {
+  background-color: var(--calendar-religious-selected-text);
+  color: var(--calendar-religious-selected-bg);
+}
+
+.cal-day-cell.is-sunday.is-selected .cal-day-tag,
+.cal-day-cell.is-red-date.is-selected .cal-day-tag {
+  background-color: var(--calendar-red-selected-tag-bg);
+  color: var(--calendar-red-selected-tag-text);
 }
 
 .cal-day-cell.is-selected .cal-dot-religious,
 .cal-day-cell.is-selected .cal-dot-general,
 .cal-day-cell.is-selected .cal-dot-red {
-  background-color: var(--brand-on-primary);
+  background-color: currentColor;
 }
 
 .ds-cta-band {
@@ -2347,9 +2401,32 @@ select.form-input,
   padding: var(--space-4);
   border-radius: var(--radius-md);
   background-color: var(--surface-subtle);
-  border: 1px solid var(--brand-primary);
+  border: 1px solid var(--border-strong);
   display: grid;
   gap: var(--space-2);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.holiday-detail-card.is-tone-red {
+  background-color: var(--calendar-red-bg);
+  border-color: var(--calendar-red-selected-bg);
+}
+
+.holiday-detail-card.is-tone-religious {
+  background-color: var(--brand-soft-bg);
+  border-color: var(--brand-primary);
+}
+
+.holiday-detail-card.is-tone-general {
+  background-color: var(--accent-warm-bg);
+  border-color: var(--accent-warm-text);
+}
+
+.holiday-detail-card.is-tone-general .badge-warm {
+  background-color: var(--surface-card);
+  border-color: var(--accent-warm-text);
 }
 
 .holiday-side-list {
@@ -2382,6 +2459,29 @@ select.form-input,
 .holiday-list-btn.is-active {
   background-color: var(--brand-soft-bg);
   border-color: var(--brand-primary);
+}
+
+.holiday-list-btn.is-red-event:hover {
+  border-color: var(--calendar-red-selected-bg);
+}
+
+.holiday-list-btn.is-red-event.is-active {
+  background-color: var(--calendar-red-bg);
+  border-color: var(--calendar-red-selected-bg);
+}
+
+.holiday-list-btn.is-general-event:hover {
+  border-color: var(--accent-warm-text);
+}
+
+.holiday-list-btn.is-general-event.is-active {
+  background-color: var(--accent-warm-bg);
+  border-color: var(--accent-warm-text);
+}
+
+.holiday-list-btn.is-general-event.is-active .badge-warm {
+  background-color: var(--surface-card);
+  border-color: var(--accent-warm-text);
 }
 
 .news-grid-3 {

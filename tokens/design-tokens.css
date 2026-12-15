@@ -122,6 +122,22 @@
   --calendar-red-bg: var(--p-red-50);
   --calendar-red-border: var(--p-red-200);
   --calendar-red-text: var(--p-red-700);
+  --calendar-red-selected-bg: var(--p-red-700);
+  --calendar-red-selected-text: var(--p-white);
+  --calendar-red-selected-ring: var(--p-red-700);
+  --calendar-red-selected-tag-bg: var(--p-white);
+  --calendar-red-selected-tag-text: var(--p-red-700);
+  --calendar-religious-selected-bg: var(--brand-primary);
+  --calendar-religious-selected-text: var(--brand-on-primary);
+  --calendar-religious-selected-ring: var(--brand-primary);
+  --calendar-general-selected-bg: var(--p-amber-800);
+  --calendar-general-selected-text: var(--p-white);
+  --calendar-general-selected-ring: var(--p-amber-800);
+  --calendar-general-selected-tag-bg: var(--p-white);
+  --calendar-general-selected-tag-text: var(--p-amber-800);
+  --calendar-neutral-selected-bg: var(--p-slate-700);
+  --calendar-neutral-selected-text: var(--p-white);
+  --calendar-neutral-selected-ring: var(--p-slate-700);
 
   --border-subtle: var(--p-teal-100);
   --border-strong: var(--p-slate-500);
@@ -195,6 +211,22 @@
   --calendar-red-bg: var(--p-red-950);
   --calendar-red-border: var(--p-red-700);
   --calendar-red-text: var(--p-red-300);
+  --calendar-red-selected-bg: var(--p-red-600);
+  --calendar-red-selected-text: var(--p-white);
+  --calendar-red-selected-ring: var(--p-red-400);
+  --calendar-red-selected-tag-bg: var(--p-red-950);
+  --calendar-red-selected-tag-text: var(--p-red-300);
+  --calendar-religious-selected-bg: var(--brand-primary);
+  --calendar-religious-selected-text: var(--brand-on-primary);
+  --calendar-religious-selected-ring: var(--brand-primary);
+  --calendar-general-selected-bg: var(--p-amber-400);
+  --calendar-general-selected-text: var(--p-amber-950);
+  --calendar-general-selected-ring: var(--p-amber-400);
+  --calendar-general-selected-tag-bg: var(--p-amber-950);
+  --calendar-general-selected-tag-text: var(--p-amber-400);
+  --calendar-neutral-selected-bg: var(--p-slate-200);
+  --calendar-neutral-selected-text: var(--p-deep-950);
+  --calendar-neutral-selected-ring: var(--p-slate-300);
 
   --border-subtle: var(--p-deep-700);
   --border-strong: var(--p-slate-500);

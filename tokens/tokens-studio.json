@@ -170,7 +170,23 @@
     "calendar": {
       "redBg": { "value": "{color.red.50}", "type": "color", "description": "National holiday / joint leave cell fill" },
       "redBorder": { "value": "{color.red.200}", "type": "color", "description": "Holiday cell border" },
-      "redText": { "value": "{color.red.700}", "type": "color", "description": "Holiday & Sunday text" }
+      "redText": { "value": "{color.red.700}", "type": "color", "description": "Holiday & Sunday text" },
+      "redSelectedBg": { "value": "{color.red.700}", "type": "color", "description": "Selected red-date / Sunday cell background (6.47:1)" },
+      "redSelectedText": { "value": "{color.white}", "type": "color", "description": "Selected red-date / Sunday cell text" },
+      "redSelectedRing": { "value": "{color.red.700}", "type": "color", "description": "Selected red-date / Sunday ring" },
+      "redSelectedTagBg": { "value": "{color.white}", "type": "color", "description": "Tag pill fill inside selected red-date cell" },
+      "redSelectedTagText": { "value": "{color.red.700}", "type": "color", "description": "Tag pill text inside selected red-date cell" },
+      "religiousSelectedBg": { "value": "{color.teal.700}", "type": "color", "description": "Selected religious event cell background (6.06:1)" },
+      "religiousSelectedText": { "value": "{color.white}", "type": "color", "description": "Selected religious event cell text" },
+      "religiousSelectedRing": { "value": "{color.teal.700}", "type": "color", "description": "Selected religious event cell ring" },
+      "generalSelectedBg": { "value": "{color.amber.800}", "type": "color", "description": "Selected general/national event cell background (7.09:1)" },
+      "generalSelectedText": { "value": "{color.white}", "type": "color", "description": "Selected general/national event cell text" },
+      "generalSelectedRing": { "value": "{color.amber.800}", "type": "color", "description": "Selected general/national event cell ring" },
+      "generalSelectedTagBg": { "value": "{color.white}", "type": "color", "description": "Tag pill fill inside selected general event cell" },
+      "generalSelectedTagText": { "value": "{color.amber.800}", "type": "color", "description": "Tag pill text inside selected general event cell" },
+      "neutralSelectedBg": { "value": "{color.slate.700}", "type": "color", "description": "Selected regular date cell background (10.35:1)" },
+      "neutralSelectedText": { "value": "{color.white}", "type": "color", "description": "Selected regular date cell text" },
+      "neutralSelectedRing": { "value": "{color.slate.700}", "type": "color", "description": "Selected regular date cell ring" }
     },
     "border": {
       "subtle": { "value": "{color.teal.100}", "type": "color", "description": "Default card & divider border" },
@@ -247,7 +263,23 @@
     "calendar": {
       "redBg": { "value": "{color.red.950}", "type": "color" },
       "redBorder": { "value": "{color.red.700}", "type": "color" },
-      "redText": { "value": "{color.red.300}", "type": "color" }
+      "redText": { "value": "{color.red.300}", "type": "color" },
+      "redSelectedBg": { "value": "{color.red.600}", "type": "color" },
+      "redSelectedText": { "value": "{color.white}", "type": "color" },
+      "redSelectedRing": { "value": "{color.red.400}", "type": "color" },
+      "redSelectedTagBg": { "value": "{color.red.950}", "type": "color" },
+      "redSelectedTagText": { "value": "{color.red.300}", "type": "color" },
+      "religiousSelectedBg": { "value": "{color.teal.400}", "type": "color" },
+      "religiousSelectedText": { "value": "{color.teal.950}", "type": "color" },
+      "religiousSelectedRing": { "value": "{color.teal.400}", "type": "color" },
+      "generalSelectedBg": { "value": "{color.amber.400}", "type": "color" },
+      "generalSelectedText": { "value": "{color.amber.950}", "type": "color" },
+      "generalSelectedRing": { "value": "{color.amber.400}", "type": "color" },
+      "generalSelectedTagBg": { "value": "{color.amber.950}", "type": "color" },
+      "generalSelectedTagText": { "value": "{color.amber.400}", "type": "color" },
+      "neutralSelectedBg": { "value": "{color.slate.200}", "type": "color" },
+      "neutralSelectedText": { "value": "{color.deep.950}", "type": "color" },
+      "neutralSelectedRing": { "value": "{color.slate.300}", "type": "color" }
     },
     "border": {
       "subtle": { "value": "{color.deep.700}", "type": "color" },

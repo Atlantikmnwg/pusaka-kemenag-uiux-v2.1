@@ -1,3 +1,13 @@
+# Sistem & Log
 .DS_Store
 Thumbs.db
 *.log
+
+# Catatan Pribadi & Memori Internal Agen (tetap tersimpan lokal, tidak ikut ke repo)
+PROJECT_MEMORY.md
+REKAP_TUGAS_MAGANG_PUSAKA.txt
+GEMINI.md
+DESIGN.md
+CODE_MAP.md
+.agents/
+graphify-out/

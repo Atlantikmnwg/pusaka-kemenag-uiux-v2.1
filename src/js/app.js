@@ -1332,6 +1332,8 @@ function renderCalendarGrid(filteredEvents) {
     const classes = ['cal-day-cell'];
     if (isSunday) classes.push('is-sunday');
     if (hasRedDate) classes.push('is-red-date');
+    if (hasReligious) classes.push('has-religious-event');
+    if (hasGeneral) classes.push('has-general-event');
     if (dayEvents.length > 0) classes.push('has-event');
     if (isToday) classes.push('is-today');
     if (isSelected) classes.push('is-selected');
@@ -1404,6 +1406,15 @@ function renderCalendarDetailAndList(filteredEvents) {
     const selectedEvents = filteredEvents.filter((ev) => ev.date === state.selectedDate);
     const [selY, selM, selD] = state.selectedDate.split('-').map(Number);
     const isSelectedSunday = new Date(selY, selM - 1, selD).getDay() === 0;
+    const selHasRed = selectedEvents.some((ev) => ev.isRedDate) || isSelectedSunday;
+    const selHasReligious = !selHasRed && selectedEvents.some((ev) => ev.scope === 'keagamaan');
+    const selHasGeneral = !selHasRed && !selHasReligious && selectedEvents.some((ev) => ev.scope === 'umum');
+    const dateBadgeClass = selHasRed ? 'badge badge-danger' : selHasGeneral ? 'badge badge-warm' : 'badge';
+
+    detailEl.classList.toggle('is-tone-red', selHasRed);
+    detailEl.classList.toggle('is-tone-religious', selHasReligious);
+    detailEl.classList.toggle('is-tone-general', selHasGeneral);
+
     const activeFaithObj = CALENDAR_FAITH_FILTERS.find((f) => f.id === state.calendarFaith);
     const filterContextText =
       state.calendarScope === 'umum'
@@ -1415,7 +1426,7 @@ function renderCalendarDetailAndList(filteredEvents) {
     if (selectedEvents.length === 0) {
       detailEl.innerHTML = `
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;">
-          <span class="badge">${escapeHtml(formatDateReadable(state.selectedDate))}</span>
+          <span class="${dateBadgeClass}">${escapeHtml(formatDateReadable(state.selectedDate))}</span>
           ${isSelectedSunday ? '<span class="badge badge-danger">Tanggal Merah : Akhir Pekan (Minggu)</span>' : ''}
         </div>
         <strong style="font-family: var(--font-heading); font-size: var(--text-base); color: var(--text-primary);">Tidak ada agenda ${escapeHtml(filterContextText)} pada tanggal ini</strong>
@@ -1426,7 +1437,7 @@ function renderCalendarDetailAndList(filteredEvents) {
     } else {
       detailEl.innerHTML = `
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;">
-          <span class="badge">${escapeHtml(formatDateReadable(state.selectedDate))}</span>
+          <span class="${dateBadgeClass}">${escapeHtml(formatDateReadable(state.selectedDate))}</span>
           ${isSelectedSunday ? '<span class="badge badge-danger">Hari Minggu</span>' : ''}
         </div>
         ${selectedEvents
@@ -1467,9 +1478,14 @@ function renderCalendarDetailAndList(filteredEvents) {
         : filteredEvents
             .map((ev) => {
               const isActive = ev.date === state.selectedDate;
+              const toneClass = ev.isRedDate
+                ? 'is-red-event'
+                : ev.scope === 'umum'
+                  ? 'is-general-event'
+                  : 'is-religious-event';
               return `
                 <li>
-                  <button type="button" class="holiday-list-btn ${isActive ? 'is-active' : ''}" data-holiday-id="${escapeHtml(ev.id)}">
+                  <button type="button" class="holiday-list-btn ${toneClass} ${isActive ? 'is-active' : ''}" data-holiday-id="${escapeHtml(ev.id)}">
                     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2);">
                       <strong style="font-family: var(--font-heading); font-size: var(--text-sm); color: var(--text-primary);">${escapeHtml(ev.title)}</strong>
                       <span class="badge ${ev.isRedDate ? 'badge-danger' : ev.scope === 'umum' ? 'badge-warm' : ''}">${escapeHtml(formatDateReadable(ev.date))}</span>
