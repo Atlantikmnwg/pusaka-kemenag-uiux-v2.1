@@ -18,7 +18,12 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height-desktop) + var(--space-4));
   scroll-padding-bottom: calc(var(--bottom-nav-height) + var(--space-8));
+  max-width: 100%;
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
 }
 
 body {
@@ -29,7 +34,10 @@ body {
   color: var(--text-body);
   background-color: var(--surface-page);
   -webkit-font-smoothing: antialiased;
+  max-width: 100%;
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: manipulation;
   padding-bottom: calc(var(--bottom-nav-height) + var(--space-4) + env(safe-area-inset-bottom));
 }
 
@@ -71,8 +79,25 @@ button,
 [role="button"],
 a,
 select,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+a,
+select,
 input[type="range"] {
   cursor: pointer;
+}
+
+button,
+[role="button"],
+.cal-day-cell {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 button:disabled {
@@ -3119,4 +3144,20 @@ select.form-input,
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background-color: var(--surface-subtle);
+}
+
+/* ==========================================================================
+   Mobile & Touch Zoom Ergonomics (Prevent iOS Focus Auto-Zoom on < 16px Fields)
+   ========================================================================== */
+
+@media (max-width: 767px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea,
+  .form-input,
+  .form-textarea,
+  .city-select,
+  .service-filter-input {
+    font-size: var(--text-base);
+  }
 }
