@@ -26,6 +26,11 @@ import {
   createAngleSmoother
 } from './qibla-compass.js';
 import {
+  RELIGION_ICONS,
+  getDomainIcon,
+  CATEGORY_ICON_KEYS
+} from './icons.js';
+import {
   escapeHtml,
   getSession,
   getAttendanceLog,
@@ -87,16 +92,15 @@ const state = {
   lastFocusedEl: null
 };
 
-const RELIGION_ICONS = {
-  islam: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 0 8.5 11.4A6.8 6.8 0 1 1 12 3z"/><polygon points="17.5 5 18.4 7.1 20.6 7.3 18.9 8.8 19.4 11 17.5 9.8 15.6 11 16.1 8.8 14.4 7.3 16.6 7.1 17.5 5"/></svg>',
-  kristen: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 9h10"/></svg>',
-  katolik: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 9h10"/><circle cx="12" cy="9" r="5"/></svg>',
-  hindu: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-4h10v4"/><path d="M8 16l2-5h4l2 5"/><path d="M10 11l2-6 2 6"/></svg>',
-  buddha: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
-  khonghucu: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9c5 2 11 2 16 0"/><path d="M6 13h12"/><path d="M7 13v7M17 13v7M4 20h16"/><circle cx="12" cy="5.5" r="1.5"/></svg>'
-};
-
 const qs = (sel) => document.querySelector(sel);
+
+function isTouchOrCompactViewport() {
+  return (
+    (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+    (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) ||
+    'ontouchstart' in window
+  );
+}
 
 /* ==========================================================================
    Theme Toggle (SVG-safe hidden attribute), Font Scale & Reduced Motion
@@ -368,6 +372,8 @@ function collectSearchItems() {
   RELIGIONS.forEach((rel) => {
     items.push({
       type: 'Keagamaan',
+      iconHtml: RELIGION_ICONS[rel.iconKey] || '',
+      iconTone: 'teal',
       title: `Agama ${rel.name}: ${rel.tagline}`,
       desc: rel.summary,
       action: () => openReligionDetail(rel.id)
@@ -376,6 +382,8 @@ function collectSearchItems() {
   EDUCATION_VIDEOS.forEach((vid) => {
     items.push({
       type: 'Video Edukasi',
+      iconHtml: getDomainIcon('video', 18),
+      iconTone: 'indigo',
       title: vid.title,
       desc: vid.summary,
       action: () => {
@@ -390,6 +398,8 @@ function collectSearchItems() {
   EDUCATION_PILLARS.forEach((pil) => {
     items.push({
       type: 'Pendidikan',
+      iconHtml: getDomainIcon(pil.iconKey, 18),
+      iconTone: pil.iconTone || 'indigo',
       title: pil.title,
       desc: pil.description,
       action: () => openPillarWorkspace(pil.mode)
@@ -398,6 +408,8 @@ function collectSearchItems() {
   PUSAKA_SERVICES.forEach((srv) => {
     items.push({
       type: srv.badge,
+      iconHtml: getDomainIcon(srv.iconKey, 18),
+      iconTone: srv.iconTone || 'teal',
       title: srv.title,
       desc: srv.shortDesc,
       action: () => openServiceDetail(srv.id)
@@ -461,9 +473,12 @@ function renderSearchResults(query) {
           (item, idx) => `
           <li>
             <button type="button" class="search-result-item" data-search-idx="${idx}">
-              <span>
-                <span class="search-result-title" style="display: block;">${escapeHtml(item.title)}</span>
-                <span class="search-result-desc">${escapeHtml(item.desc.slice(0, 110))}…</span>
+              <span class="search-result-lead">
+                <span class="domain-icon-badge domain-icon-sm icon-tone-${escapeHtml(item.iconTone || 'teal')}" aria-hidden="true">${item.iconHtml || ''}</span>
+                <span>
+                  <span class="search-result-title" style="display: block;">${escapeHtml(item.title)}</span>
+                  <span class="search-result-desc">${escapeHtml(item.desc.slice(0, 110))}…</span>
+                </span>
               </span>
               <span class="badge">${escapeHtml(item.type)}</span>
             </button>
@@ -778,19 +793,44 @@ function updatePrayerCountdownOnly() {
   }
 }
 
-function updateCompassVisuals(headingDeg, continuousHeading) {
-  state.currentHeading = headingDeg;
+let compassRenderRaf = null;
+let pendingCompassFrame = null;
+
+function applyCompassSvgRotation(ringAngleDeg, needleAngleDeg) {
   const ring = qs('#compass-ring-rotator');
   const needle = qs('#qibla-needle-rotator');
+  // Use native SVG transform="rotate(angle cx cy)" so mobile Safari/WebKit
+  // and Android browsers always rotate smoothly around SVG center (110, 110)
+  // without CSS transform-box or 60Hz CSS transition-stall bugs.
+  if (ring) {
+    ring.style.transform = '';
+    ring.setAttribute('transform', `rotate(${ringAngleDeg.toFixed(2)} 110 110)`);
+  }
+  if (needle) {
+    needle.style.transform = '';
+    needle.setAttribute('transform', `rotate(${needleAngleDeg.toFixed(2)} 110 110)`);
+  }
+}
+
+function updateCompassVisuals(headingDeg, continuousHeading) {
+  const normalizedHeading = ((headingDeg % 360) + 360) % 360;
+  state.currentHeading = normalizedHeading;
+
+  const ringAngle = typeof continuousHeading === 'number' ? -continuousHeading : -normalizedHeading;
+  const relativeQibla = ((latestQibla.bearing - normalizedHeading) % 360 + 360) % 360;
+  const needleAngle = needleSmoother.update(relativeQibla).continuous;
+
+  pendingCompassFrame = { ringAngle, needleAngle };
+  if (!compassRenderRaf) {
+    compassRenderRaf = window.requestAnimationFrame(() => {
+      compassRenderRaf = null;
+      if (!pendingCompassFrame) return;
+      applyCompassSvgRotation(pendingCompassFrame.ringAngle, pendingCompassFrame.needleAngle);
+    });
+  }
+
   const guide = qs('#qibla-guidance-box');
-
-  const cont = typeof continuousHeading === 'number' ? continuousHeading : headingDeg;
-  const needleTarget = needleSmoother.update(latestQibla.bearing - headingDeg).continuous;
-
-  if (ring) ring.style.transform = `rotate(${-cont}deg)`;
-  if (needle) needle.style.transform = `rotate(${needleTarget}deg)`;
-
-  const turn = getTurnInstruction(headingDeg, latestQibla.bearing);
+  const turn = getTurnInstruction(normalizedHeading, latestQibla.bearing);
   if (guide) {
     guide.textContent = `${turn.text} (Kiblat ${latestQibla.bearing}° dari Utara)`;
     guide.classList.toggle('is-aligned', turn.aligned);
@@ -1099,9 +1139,14 @@ function renderEducationSection() {
       (pillar) => `
       <article class="card pillar-card">
         <div style="display: grid; gap: var(--space-3);">
-          <div>
-            <span class="section-eyebrow">${escapeHtml(pillar.subtitle)}</span>
-            <h3 style="font-size: var(--text-xl); margin-top: var(--space-1);">${escapeHtml(pillar.title)}</h3>
+          <div class="pillar-head">
+            <span class="domain-icon-badge icon-tone-${escapeHtml(pillar.iconTone || 'indigo')}" aria-hidden="true">
+              ${getDomainIcon(pillar.iconKey, 22)}
+            </span>
+            <div>
+              <span class="section-eyebrow">${escapeHtml(pillar.subtitle)}</span>
+              <h3 style="font-size: var(--text-xl); margin-top: var(--space-1);">${escapeHtml(pillar.title)}</h3>
+            </div>
           </div>
           <p class="pillar-desc" style="font-size: var(--text-sm); color: var(--text-body);">${escapeHtml(pillar.description)}</p>
           <ul class="pillar-list">
@@ -1150,7 +1195,8 @@ function renderServiceTabs() {
       tabindex="${cat.id === state.activeServiceTab ? '0' : '-1'}"
       data-service-tab="${cat.id}"
     >
-      ${escapeHtml(cat.label)}
+      <span class="tab-btn-icon" aria-hidden="true">${getDomainIcon(CATEGORY_ICON_KEYS[cat.id] || 'bookmark', 16)}</span>
+      <span>${escapeHtml(cat.label)}</span>
     </button>
   `
   ).join('');
@@ -1227,7 +1273,10 @@ function renderServicesGrid() {
       (srv) => `
       <article class="card service-card">
         <div class="service-card-top">
-          <div>
+          <div class="service-card-head">
+            <span class="domain-icon-badge icon-tone-${escapeHtml(srv.iconTone || (srv.category === 'asn' ? 'amber' : 'teal'))}" aria-hidden="true">
+              ${getDomainIcon(srv.iconKey, 22)}
+            </span>
             <span class="badge ${srv.category === 'asn' ? 'badge-warm' : ''}">${escapeHtml(srv.badge)}</span>
           </div>
           <h3 class="service-title">${escapeHtml(srv.title)}</h3>
@@ -2066,7 +2115,13 @@ function openLiveAgentWidget() {
 
   renderLiveAgentQuickChips();
   renderLiveAgentMessages(loadLiveAgentMessages(), false);
-  qs('#live-agent-input')?.focus();
+  // On mobile/touch devices, never auto-focus the text field so the virtual keyboard
+  // stays closed until the user intentionally taps the input field.
+  if (isTouchOrCompactViewport()) {
+    panel.focus({ preventScroll: true });
+  } else {
+    qs('#live-agent-input')?.focus();
+  }
 
   if (liveAgentEscHandler) {
     document.removeEventListener('keydown', liveAgentEscHandler);
@@ -2115,7 +2170,18 @@ function initLiveAgentWidget() {
     const fresh = createInitialChatMessages();
     saveLiveAgentMessages(fresh);
     renderLiveAgentMessages(fresh, false);
-    qs('#live-agent-input')?.focus();
+    if (!isTouchOrCompactViewport()) {
+      qs('#live-agent-input')?.focus();
+    }
+  });
+
+  qs('#live-agent-input')?.addEventListener('focus', () => {
+    const messagesBox = qs('#live-agent-messages');
+    if (messagesBox) {
+      window.setTimeout(() => {
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      }, 120);
+    }
   });
 
   qs('#live-agent-form')?.addEventListener('submit', (e) => {
@@ -2126,7 +2192,9 @@ function initLiveAgentWidget() {
     if (!val.trim()) return;
     input.value = '';
     sendLiveAgentMessage(val);
-    input.focus();
+    if (!isTouchOrCompactViewport()) {
+      input.focus();
+    }
   });
 }
 

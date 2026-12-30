@@ -683,6 +683,9 @@ button:disabled {
 }
 
 .quick-tag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   min-height: 36px;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
@@ -692,6 +695,11 @@ button:disabled {
   font-size: var(--text-xs);
   font-weight: 600;
   transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.quick-tag-btn svg {
+  color: var(--brand-primary);
+  flex-shrink: 0;
 }
 
 .quick-tag-btn:hover {
@@ -1065,14 +1073,11 @@ button:disabled {
   display: block;
 }
 
-.compass-ring-rotator {
-  transform-origin: 110px 110px;
-  transition: transform var(--duration-fast) linear;
-}
-
+.compass-ring-rotator,
 .qibla-needle-rotator {
-  transform-origin: 110px 110px;
-  transition: transform var(--duration-fast) var(--ease-standard);
+  /* Rotation is driven directly via native SVG transform="rotate(deg 110 110)"
+     and JS angular smoothing so mobile browsers never stall on 60Hz sensor streams. */
+  will-change: transform;
 }
 
 .qibla-stats {
@@ -1478,6 +1483,9 @@ button:disabled {
 }
 
 .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--btn-radius);
@@ -1535,6 +1543,90 @@ button:disabled {
   }
 }
 
+/* ==========================================================================
+   Scan-First Domain Icon System (Keagamaan, Publik, Pendidikan & Kedinasan)
+   ========================================================================== */
+
+.domain-icon-badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.domain-icon-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+}
+
+.icon-tone-teal {
+  background-color: var(--brand-soft-bg);
+  color: var(--brand-primary);
+  border-color: var(--border-subtle);
+}
+
+.icon-tone-indigo {
+  background-color: var(--icon-indigo-bg);
+  color: var(--icon-indigo-fg);
+  border-color: var(--icon-indigo-border);
+}
+
+.icon-tone-amber {
+  background-color: var(--accent-warm-bg);
+  color: var(--accent-warm-text);
+  border-color: var(--border-subtle);
+}
+
+.icon-tone-alert {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-text);
+  border-color: var(--calendar-red-border);
+}
+
+.utility-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.asn-presence-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.pillar-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.service-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.tab-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.search-result-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
 .service-card {
   display: flex;
   flex-direction: column;
@@ -1567,6 +1659,22 @@ button:disabled {
 @media (max-width: 767px) {
   .service-card {
     padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .service-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .domain-icon-badge {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pillar-head {
+    flex-direction: column;
     gap: var(--space-2);
   }
 
@@ -2675,8 +2783,10 @@ select.form-input,
   position: fixed;
   left: var(--space-3);
   right: var(--space-3);
-  top: calc(var(--header-height-mobile) + var(--space-3));
+  top: auto;
   bottom: calc(var(--bottom-nav-height) + var(--space-3) + env(safe-area-inset-bottom));
+  height: min(410px, 54dvh);
+  max-height: calc(100dvh - var(--header-height-mobile) - var(--bottom-nav-height) - 40px);
   z-index: 115;
   display: flex;
   flex-direction: column;
@@ -2688,6 +2798,25 @@ select.form-input,
   box-shadow: var(--shadow-lg);
 }
 
+.live-agent-panel:focus {
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  .live-agent-header {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .chat-messages {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .chat-composer {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
 @media (min-width: 768px) {
   .live-agent-panel {
     left: auto;
@@ -2696,6 +2825,7 @@ select.form-input,
     bottom: var(--space-6);
     width: min(410px, calc(100vw - 32px));
     height: min(580px, calc(100vh - 96px));
+    max-height: calc(100vh - 96px);
   }
 }
 

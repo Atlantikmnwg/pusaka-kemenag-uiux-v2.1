@@ -103,7 +103,7 @@ export const RELIGIONS = [
         'Prof. Dr. Hamka (Ulama, Sastrawan & Ketua MUI Pertama)'
       ]
     },
-    relatedServiceIds: ['estimasi-haji', 'daftar-sehati-halal', 'cek-produk-halal', 'simkah-nikah', 'cek-buku-nikah']
+    relatedServiceIds: ['estimasi-haji', 'paket-manasik-haji', 'tashih-quran', 'daftar-sehati-halal', 'cek-produk-halal', 'simkah-nikah', 'cek-buku-nikah']
   },
   {
     id: 'kristen',
@@ -263,7 +263,7 @@ export const RELIGIONS = [
         'Y.B. Mangunwijaya (Romo Mangun, Arsitek, Penulis & Pendidik)'
       ]
     },
-    relatedServiceIds: ['bantuan-keagamaan', 'pelatihan-pintar', 'beasiswa-bib', 'ppid-kerukunan']
+    relatedServiceIds: ['alkitab-katolik-audio', 'bimas-katolik-terpadu', 'bantuan-keagamaan', 'pelatihan-pintar', 'beasiswa-bib', 'ppid-kerukunan']
   },
   {
     id: 'hindu',
@@ -736,6 +736,31 @@ export const DIGITAL_BOOKS = [
     ]
   },
   {
+    id: 'buku-manasik-reguler',
+    title: 'Buku Manasik Haji & Umrah (Edisi Reguler + Doa & Dzikir)',
+    category: 'Ibadah & Haji',
+    pages: '164 halaman · Buku Panduan & Kumpulan Doa Resmi Kemenag',
+    summary: 'Panduan lengkap pelaksanaan ibadah haji dan umrah dari tanah air hingga kepulangan, dilengkapi kumpulan doa dan dzikir thawaf, sa’i, wukuf, serta ziarah.',
+    chapters: [
+      'Bagian 1: Syarat, Rukun, Wajib Haji & Jenis Pelaksanaan (Tamattu, Ifrad, Qiran)',
+      'Bagian 2: Niat Ihram, Larangan Ihram, Thawaf, Sa’i, dan Tahalul',
+      'Bagian 3: Wukuf di Arafah, Mabit Muzdalifah & Mina, serta Lontar Jumrah',
+      'Bagian 4: Kumpulan Doa & Dzikir Manasik Haji dan Umrah Lengkap'
+    ]
+  },
+  {
+    id: 'alkitab-katolik-audio-lib',
+    title: 'Alkitab Katolik (Koleksi Audio Ramah Inklusi)',
+    category: 'Katolik · Audio',
+    pages: 'Rekaman Audio Kitab Suci · Akses Terbuka',
+    summary: 'Kumpulan rekaman suara pembacaan Alkitab Katolik yang memudahkan umat beribadah secara audio, khususnya jemaat lanjut usia dan penyandang disabilitas netra.',
+    chapters: [
+      'Perjanjian Lama: Kitab Taurat, Mazmur, dan Kebijaksanaan (Format Audio)',
+      'Perjanjian Baru: Injil Matius, Markus, Lukas, Yohanes & Surat-Surat Rasul',
+      'Dapat didengarkan langsung lewat tautan arsip resmi pada layanan Alkitab Katolik (Audio)'
+    ]
+  },
+  {
     id: 'buku-moderasi',
     title: 'Moderasi Beragama: Merawat Kerukunan Indonesia',
     category: 'Lintas Iman',
@@ -765,6 +790,8 @@ export const EDUCATION_PILLARS = [
   {
     id: 'lembaga-pendidikan',
     mode: 'institutions',
+    iconKey: 'campus-building',
+    iconTone: 'indigo',
     title: 'Lembaga Pendidikan Kemenag',
     subtitle: 'Direktori Madrasah, Pesantren & PTKN',
     description: 'Telusuri satuan pendidikan keagamaan lintas 6 agama lengkap dengan logo institusi, akreditasi, filter agama, dan tombol lokasi Google Maps.',
@@ -778,6 +805,8 @@ export const EDUCATION_PILLARS = [
   {
     id: 'layanan-emis',
     mode: 'emis-info',
+    iconKey: 'emis-database',
+    iconTone: 'indigo',
     title: 'Layanan EMIS 4.0',
     subtitle: 'Education Management Information System',
     description: 'Sistem pendataan terpadu Kementerian Agama untuk pengelolaan data kelembagaan, siswa/santri, guru dan tenaga kependidikan, serta sarana prasarana pendidikan keagamaan.',
@@ -791,6 +820,8 @@ export const EDUCATION_PILLARS = [
   {
     id: 'perpustakaan-beasiswa',
     mode: 'library',
+    iconKey: 'digital-library',
+    iconTone: 'teal',
     title: 'Perpustakaan Digital & PINTAR',
     subtitle: 'Buku Keagamaan, Jurnal & Pelatihan Daring',
     description: 'Baca ringkasan buku manasik digital ramah lansia, literatur moderasi beragama, kitab pendidikan agama, serta akses pelatihan mandiri gratis (MOOC PINTAR).',
@@ -826,14 +857,39 @@ export const SERVICE_CATEGORIES = [
   { id: 'haji', label: 'Haji & Umrah' },
   { id: 'halal', label: 'Sertifikasi Halal' },
   { id: 'nikah', label: 'Nikah & Keluarga' },
-  { id: 'beasiswa', label: 'Beasiswa & Pelatihan' },
+  { id: 'keagamaan', label: 'Layanan Keagamaan' },
+  { id: 'beasiswa', label: 'Pendidikan & Beasiswa' },
   { id: 'pengaduan', label: 'Pengaduan & Transparansi' },
   { id: 'asn', label: 'Portal ASN Kemenag' }
+];
+
+export const MANASIK_SERIAL_VIDEOS = [
+  { title: 'Pengertian Haji', url: 'https://youtu.be/4gl91_6uFMk' },
+  { title: 'Syarat Haji', url: 'https://youtu.be/OFyNg9edit4' },
+  { title: 'Rukun Haji', url: 'https://youtu.be/dYKstMQiKW0' },
+  { title: 'Wajib Haji', url: 'https://youtu.be/L1eJ_SZQOT4' },
+  { title: 'Jenis Pelaksanaan Haji', url: 'https://youtu.be/fbtPVHof7Co' },
+  { title: 'Rute Perjalanan Haji', url: 'https://youtu.be/Q8s-Xw83MKA' },
+  { title: 'Pakaian Ihram', url: 'https://youtu.be/M3X9pmg7DBY' },
+  { title: 'Niat Ihram', url: 'https://youtu.be/NGnqYq16t6c' },
+  { title: 'Meninggalkan Larangan Ihram', url: 'https://youtu.be/iq-wBvjV4Ew' },
+  { title: 'Thawaf Ifadah', url: 'https://youtu.be/ChUDeMXQqJo' },
+  { title: 'Sa’i', url: 'https://youtu.be/rj3ycVE9kMQ' },
+  { title: 'Tahalul', url: 'https://youtu.be/lMUbnckK44A' },
+  { title: 'Wukuf di Arafah', url: 'https://youtu.be/yXaoKUYeKjo' },
+  { title: 'Mabit di Muzdalifah', url: 'https://youtu.be/fgf_MDu4lHU' },
+  { title: 'Lempar Jamrah Aqabah', url: 'https://youtu.be/DyUnPqmkH7g' },
+  { title: 'Mabit di Mina', url: 'https://youtu.be/1u-BrAB8Rfg' },
+  { title: 'Lempar Jamrah Pada Hari Tasyrik', url: 'https://youtu.be/RSm8K7B5Wns' },
+  { title: 'Nafar Awal dan Tsani', url: 'https://youtu.be/y5mF08gY4ts' },
+  { title: 'Thawaf Wada', url: 'https://youtu.be/EF__MUAD7w4' }
 ];
 
 export const PUSAKA_SERVICES = [
   {
     id: 'estimasi-haji',
+    iconKey: 'kaaba',
+    iconTone: 'teal',
     title: 'Cek Estimasi Keberangkatan & Porsi Haji',
     category: 'haji',
     popular: true,
@@ -846,6 +902,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'manasik-lansia',
+    iconKey: 'manasik-book',
+    iconTone: 'amber',
     title: 'Buku Manasik Digital & Ramah Lansia',
     category: 'haji',
     popular: false,
@@ -857,7 +915,42 @@ export const PUSAKA_SERVICES = [
     ctaLabel: 'Baca Panduan Manasik'
   },
   {
+    id: 'paket-manasik-haji',
+    iconKey: 'manasik-playlist',
+    iconTone: 'teal',
+    title: 'Paket Materi Manasik, Doa, Ziarah & 19 Video Haji',
+    category: 'haji',
+    popular: false,
+    mode: 'manasik-hub',
+    badge: 'Layanan Publik',
+    shortDesc: 'Pusat materi manasik reguler, doa dan dzikir haji, 19 video serial manasik resmi, ziarah Tanah Suci, dan tanya-jawab.',
+    details: 'Menghimpun seluruh rangkaian pembelajaran manasik Haji & Umrah dari portal Pusaka ke dalam satu ruang belajar terpadu agar jemaah tidak perlu membuka banyak menu terpisah.',
+    requirements: ['Dapat diakses langsung tanpa login'],
+    ctaLabel: 'Buka Pusat Materi Manasik'
+  },
+  {
+    id: 'petugas-haji',
+    iconKey: 'hajj-officer',
+    iconTone: 'amber',
+    title: 'Pendaftaran Petugas Haji (PPIH)',
+    category: 'haji',
+    popular: false,
+    mode: 'form',
+    badge: 'Layanan Publik',
+    shortDesc: 'Daftar seleksi Petugas Penyelenggara Ibadah Haji (PPIH) kloter maupun non-kloter Arab Saudi.',
+    details: 'Layanan rekrutmen resmi petugas pembimbing ibadah, pelayanan umum, dan layanan jemaah lansia yang diselenggarakan Kementerian Agama RI setiap musim haji.',
+    requirements: ['Identitas KTP/NIP aktif', 'Pilihan formasi (PPIH Kloter / Arab Saudi)', 'Rekomendasi lembaga atau instansi'],
+    formFields: [
+      { name: 'applicantName', label: 'Nama Lengkap Calon Petugas', placeholder: 'Nama sesuai KTP', required: true },
+      { name: 'formation', label: 'Formasi PPIH yang Dilamar', placeholder: 'Contoh: Pembimbing Ibadah / Layanan Lansia', required: true },
+      { name: 'region', label: 'Provinsi / Kab-Kota Seleksi', placeholder: 'Contoh: DKI Jakarta / Kota Bandung', required: true }
+    ],
+    ctaLabel: 'Simulasi Daftar Petugas Haji'
+  },
+  {
     id: 'cek-ppiu-pihk',
+    iconKey: 'shield-check',
+    iconTone: 'teal',
     title: 'Verifikasi Travel Umrah & Haji Khusus Resmi',
     category: 'haji',
     popular: false,
@@ -875,6 +968,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'daftar-sehati-halal',
+    iconKey: 'halal-seal',
+    iconTone: 'teal',
     title: 'Pendaftaran Sertifikasi Halal (SIHALAL / SEHATI)',
     category: 'halal',
     popular: true,
@@ -892,6 +987,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'cek-produk-halal',
+    iconKey: 'halal-search',
+    iconTone: 'teal',
     title: 'Cek Produk & Sertifikat Halal BPJPH',
     category: 'halal',
     popular: true,
@@ -904,6 +1001,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'simkah-nikah',
+    iconKey: 'wedding-rings',
+    iconTone: 'teal',
     title: 'Pendaftaran Nikah Online (SIMKAH)',
     category: 'nikah',
     popular: true,
@@ -921,6 +1020,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'cek-buku-nikah',
+    iconKey: 'doc-verify',
+    iconTone: 'indigo',
     title: 'Cek Keabsahan Buku & Kartu Nikah',
     category: 'nikah',
     popular: false,
@@ -932,7 +1033,100 @@ export const PUSAKA_SERVICES = [
     ctaLabel: 'Cek Keabsahan Nikah'
   },
   {
+    id: 'tashih-quran',
+    iconKey: 'quran-tashih',
+    iconTone: 'teal',
+    title: 'Tashih Al-Qur’an (LPMQ Kemenag)',
+    category: 'keagamaan',
+    popular: false,
+    mode: 'form',
+    badge: 'Layanan Terpadu',
+    shortDesc: 'Ajukan permohonan pentashihan mushaf Al-Qur’an cetak maupun digital dan pantau status tanda tashih resmi.',
+    details: 'Layanan Lajnah Pentashihan Mushaf Al-Qur’an (LPMQ) Kementerian Agama RI untuk menjamin ketepatan teks, rasm, harakat, dan terjemahan mushaf yang beredar di Indonesia.',
+    requirements: ['Nama penerbit atau pengembang aplikasi mushaf', 'Jenis mushaf (cetak / digital / braille)', 'Draft naskah mushaf siap periksa'],
+    formFields: [
+      { name: 'publisher', label: 'Nama Penerbit / Lembaga', placeholder: 'Contoh: Penerbit Mushaf Nusantara', required: true },
+      { name: 'mushafType', label: 'Jenis Mushaf Al-Qur’an', placeholder: 'Contoh: Mushaf Standar Usmani / Aplikasi Digital', required: true },
+      { name: 'contact', label: 'Email / Kontak Resmi', placeholder: 'penerbit@contoh.id', required: true }
+    ],
+    ctaLabel: 'Ajukan Tashih Al-Qur’an'
+  },
+  {
+    id: 'alkitab-katolik-audio',
+    iconKey: 'audio-book',
+    iconTone: 'indigo',
+    title: 'Alkitab Katolik (Audio Ramah Inklusi)',
+    category: 'keagamaan',
+    popular: false,
+    mode: 'guide',
+    badge: 'Layanan Publik',
+    shortDesc: 'Dengarkan rekaman audio Alkitab Katolik resmi yang ramah bagi jemaat lanjut usia dan penyandang disabilitas netra.',
+    details: 'Koleksi audio pembacaan Kitab Suci Katolik dari portal resmi Pusaka Kemenag agar firman dapat diakses secara nyaman melalui suara kapan saja.',
+    checklist: [
+      'Tersedia pembacaan kitab Perjanjian Lama dan Perjanjian Baru dalam format audio.',
+      'Mendukung aksesibilitas bagi umat lanjut usia serta penyandang disabilitas netra.',
+      'Gunakan tautan resmi arsip audio Kemenag di bawah ini untuk memutar langsung.'
+    ],
+    requirements: ['Dapat diakses langsung tanpa login'],
+    externalActionUrl: 'https://drive.google.com/drive/folders/1DTJV_00-IB4vCfVCkhPNnvJ3yLp8K6GW?usp=sharing',
+    externalActionLabel: 'Buka Arsip Audio Alkitab Katolik',
+    ctaLabel: 'Dengarkan Alkitab Audio'
+  },
+  {
+    id: 'bimas-katolik-terpadu',
+    iconKey: 'bimas-katolik',
+    iconTone: 'teal',
+    title: 'Layanan Terpadu Bimas Katolik',
+    category: 'keagamaan',
+    popular: false,
+    mode: 'bimas-katolik-hub',
+    badge: '4 Layanan Terpadu',
+    shortDesc: 'Akses satu pintu untuk ERRIKA (Rumah Ibadat), SIPAKDO (PAK Dosen), SIP2KAT, dan SIBANDOKAT.',
+    details: 'Menggabungkan 4 aplikasi terpisah Ditjen Bimas Katolik dari portal lama ke dalam satu ruang kerja terstruktur agar katalog layanan lebih ringkas dan mudah dipindai.',
+    requirements: ['Pilih sub-layanan (ERRIKA, SIPAKDO, SIP2KAT, atau SIBANDOKAT) sesuai kebutuhan'],
+    ctaLabel: 'Buka Layanan Bimas Katolik'
+  },
+  {
+    id: 'siladiktis',
+    iconKey: 'ptki-academic',
+    iconTone: 'indigo',
+    title: 'Layanan Pendidikan Tinggi Islam (SILADIKTIS)',
+    category: 'beasiswa',
+    popular: false,
+    mode: 'form',
+    badge: 'Layanan Terpadu',
+    shortDesc: 'Layanan perizinan program studi, pengusulan jabatan dosen, dan administrasi PTKI Kemenag.',
+    details: 'Sistem Informasi Layanan Direktorat Pendidikan Tinggi Keagamaan Islam (SILADIKTIS) memfasilitasi pengelola kampus PTKIN/PTKIS serta dosen dalam layanan akademik daring.',
+    requirements: ['Nama perguruan tinggi (PTKIN/PTKIS)', 'Jenis usulan layanan (Prodi / NIDN / Jabatan Akademik)'],
+    formFields: [
+      { name: 'campus', label: 'Nama Perguruan Tinggi (PTKI)', placeholder: 'Contoh: UIN / IAIN / STAI', required: true },
+      { name: 'requestType', label: 'Jenis Layanan SILADIKTIS', placeholder: 'Contoh: Usulan Prodi Baru / Pemutakhiran Data Dosen', required: true }
+    ],
+    ctaLabel: 'Ajukan Layanan SILADIKTIS'
+  },
+  {
+    id: 'pbpa-buku',
+    iconKey: 'book-review',
+    iconTone: 'indigo',
+    title: 'Penilaian Buku Pendidikan Agama (PBPA)',
+    category: 'beasiswa',
+    popular: false,
+    mode: 'form',
+    badge: 'Layanan Terpadu',
+    shortDesc: 'Pengajuan penilaian kelayakan isi, grafika, dan rekomendasi buku teks pendidikan agama resmi.',
+    details: 'Memastikan buku teks pendidikan agama lintas jenjang memenuhi standar mutu kurikulum, moderasi beragama, serta kelayakan bahasa sebelum digunakan di satuan pendidikan.',
+    requirements: ['Judul naskah buku & penerbit', 'Jenjang pendidikan dan agama sasaran'],
+    formFields: [
+      { name: 'bookTitle', label: 'Judul Buku Pendidikan Agama', placeholder: 'Contoh: Pendidikan Agama Islam Kelas X', required: true },
+      { name: 'publisher', label: 'Nama Penerbit / Penulis', placeholder: 'Nama penerbit resmi', required: true },
+      { name: 'level', label: 'Jenjang & Agama Sasaran', placeholder: 'Contoh: MA/SMA · Pendidikan Agama', required: true }
+    ],
+    ctaLabel: 'Ajukan Penilaian Buku'
+  },
+  {
     id: 'beasiswa-bib',
+    iconKey: 'grad-cap',
+    iconTone: 'indigo',
     title: 'Beasiswa Indonesia Bangkit (BIB)',
     category: 'beasiswa',
     popular: true,
@@ -950,6 +1144,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'pelatihan-pintar',
+    iconKey: 'online-course',
+    iconTone: 'indigo',
     title: 'Pelatihan Jarak Jauh (MOOC PINTAR)',
     category: 'beasiswa',
     popular: false,
@@ -966,6 +1162,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'bantuan-keagamaan',
+    iconKey: 'aid-grant',
+    iconTone: 'amber',
     title: 'Bantuan Operasional & Rumah Ibadah',
     category: 'beasiswa',
     popular: false,
@@ -983,6 +1181,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'dumas-pengaduan',
+    iconKey: 'report-alert',
+    iconTone: 'alert',
     title: 'Pengaduan Masyarakat (DUMAS)',
     category: 'pengaduan',
     popular: true,
@@ -999,6 +1199,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'ppid-kerukunan',
+    iconKey: 'public-info',
+    iconTone: 'indigo',
     title: 'PPID & Layanan Rawat Kerukunan',
     category: 'pengaduan',
     popular: false,
@@ -1015,6 +1217,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'live-agent-pusaka',
+    iconKey: 'live-agent',
+    iconTone: 'teal',
     title: 'Live Agent Pusaka (Chat Langsung di Web)',
     category: 'pengaduan',
     popular: true,
@@ -1027,6 +1231,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'presensi-asn',
+    iconKey: 'asn-presence',
+    iconTone: 'amber',
     title: 'Presensi & Laporan Kinerja Pegawai ASN',
     category: 'asn',
     popular: false,
@@ -1039,6 +1245,8 @@ export const PUSAKA_SERVICES = [
   },
   {
     id: 'sim-sdm-asn',
+    iconKey: 'asn-id-card',
+    iconTone: 'amber',
     title: 'SIM SDM & Layanan Kepegawaian Terpadu',
     category: 'asn',
     popular: false,
@@ -1052,6 +1260,20 @@ export const PUSAKA_SERVICES = [
       { name: 'updateType', label: 'Jenis Pemutakhiran Data', placeholder: 'Contoh: Pembaruan SK Jabatan Fungsional / PAK', required: true }
     ],
     ctaLabel: 'Ajukan Pembaruan SIM SDM'
+  },
+  {
+    id: 'rekap-bantuan-beasiswa',
+    iconKey: 'rekap-chart',
+    iconTone: 'amber',
+    title: 'Rekap Bantuan & Rekap Beasiswa (Internal)',
+    category: 'asn',
+    popular: false,
+    mode: 'asn-recap',
+    badge: 'Khusus ASN',
+    shortDesc: 'Pantau rekapitulasi status penyaluran bantuan kelembagaan dan program beasiswa Kemenag dalam satu layar.',
+    details: 'Memindahkan menu Rekap Bantuan dan Rekap Beasiswa dari tab Layanan Internal portal lama ke Portal ASN agar pimpinan dan operator unit kerja dapat memantau status secara cepat.',
+    requirements: ['Login menggunakan akun SSO Pegawai ASN (tersedia uji coba 1 klik)'],
+    ctaLabel: 'Buka Rekap Internal ASN'
   }
 ];
 

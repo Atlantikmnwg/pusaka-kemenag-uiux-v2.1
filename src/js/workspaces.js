@@ -15,6 +15,7 @@ import {
   SAMPLE_HALAL_PRODUCTS,
   SAMPLE_HAJI_PORSI,
   SAMPLE_NIKAH_CODES,
+  MANASIK_SERIAL_VIDEOS,
   PUSAKA_SERVICES,
   SERVICE_UPDATES
 } from './data.js';
@@ -1056,6 +1057,282 @@ export function openServiceWorkspace(serviceId, { openModal, closeModal, onOpenL
     };
 
     renderPresence();
+    return;
+  }
+
+  if (srv.mode === 'manasik-hub') {
+    let manasikTab = 'videos';
+    const renderManasik = () => {
+      const tabsHtml = `
+        <p style="font-size: var(--text-sm); color: var(--text-body); margin-bottom: var(--space-3);">${escapeHtml(srv.details)}</p>
+        <div class="workspace-tabs" role="tablist" aria-label="Materi Manasik Haji dan Umrah">
+          <button type="button" class="workspace-tab-btn" role="tab" data-manasik-tab="videos" aria-selected="${manasikTab === 'videos'}">19 Video Serial Manasik</button>
+          <button type="button" class="workspace-tab-btn" role="tab" data-manasik-tab="books" aria-selected="${manasikTab === 'books'}">Buku &amp; Doa Manasik</button>
+          <button type="button" class="workspace-tab-btn" role="tab" data-manasik-tab="ziarah" aria-selected="${manasikTab === 'ziarah'}">Ziarah Tanah Suci</button>
+          <button type="button" class="workspace-tab-btn" role="tab" data-manasik-tab="faq" aria-selected="${manasikTab === 'faq'}">Tanya-Jawab Manasik</button>
+        </div>
+      `;
+
+      let contentHtml = '';
+      if (manasikTab === 'videos') {
+        contentHtml = `
+          <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-3);">
+            Daftar 19 seri video resmi Manasik Haji Kemenag RI yang dipindahkan dari portal Pusaka:
+          </p>
+          <ul class="modal-feature-list">
+            ${MANASIK_SERIAL_VIDEOS.map(
+              (v, idx) => `
+              <li class="modal-feature-item">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2);">
+                  <strong style="font-family: var(--font-heading); font-size: var(--text-sm); color: var(--text-primary);">${idx + 1}. ${escapeHtml(v.title)}</strong>
+                  <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="min-height: 36px; font-size: var(--text-xs);">Tonton Video</a>
+                </div>
+              </li>
+            `
+            ).join('')}
+          </ul>
+        `;
+      } else if (manasikTab === 'books') {
+        contentHtml = `
+          <div class="form-grid">
+            <div class="scripture-box">
+              <strong style="font-family: var(--font-heading); color: var(--text-primary);">Buku Manasik Haji &amp; Umrah (Edisi Reguler)</strong>
+              <p style="font-size: var(--text-sm); color: var(--text-body);">Panduan lengkap perjalanan ibadah haji dari tanah air, syarat, rukun, wajib haji, hingga kepulangan.</p>
+              <div><a href="https://drive.google.com/file/d/1BzPImH6nIQx_zo5MZT9Q6hk0awALPN9-/preview" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Buku Manasik Reguler</a></div>
+            </div>
+            <div class="scripture-box">
+              <strong style="font-family: var(--font-heading); color: var(--text-primary);">Buku Manasik Haji &amp; Umrah Jamaah Lansia</strong>
+              <p style="font-size: var(--text-sm); color: var(--text-body);">Edisi ramah lansia yang menjelaskan kemudahan syariat (rukhsah), kesehatan, dan panduan pendamping.</p>
+              <div><a href="https://drive.google.com/file/d/1AXQMfH76e4Rs-nSzca1WJZJNRAq_LHFo/preview" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buka Buku Manasik Lansia</a></div>
+            </div>
+            <div class="scripture-box">
+              <strong style="font-family: var(--font-heading); color: var(--text-primary);">Doa dan Dzikir Manasik Haji &amp; Umrah</strong>
+              <p style="font-size: var(--text-sm); color: var(--text-body);">Kumpulan doa lengkap niat ihram, talbiyah, thawaf, sa’i, wukuf di Arafah, dan doa pulang haji.</p>
+              <div><a href="https://drive.google.com/file/d/1yU5WtBs1jo4pnZLhwCtAR5T_a_6164Nq/preview" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buka Buku Doa &amp; Dzikir</a></div>
+            </div>
+          </div>
+        `;
+      } else if (manasikTab === 'ziarah') {
+        contentHtml = `
+          <ul class="modal-feature-list">
+            <li class="modal-feature-item">
+              <strong style="color: var(--text-primary);">Masjidil Haram &amp; Ka’bah (Makkah)</strong>
+              <span style="font-size: var(--text-sm); color: var(--text-body);">Pusat kiblat umat Islam, tempat pelaksanaan Thawaf, Hijr Ismail, Maqam Ibrahim, serta Bukit Shafa dan Marwah.</span>
+            </li>
+            <li class="modal-feature-item">
+              <strong style="color: var(--text-primary);">Masjid Nabawi &amp; Raudhah (Madinah)</strong>
+              <span style="font-size: var(--text-sm); color: var(--text-body);">Masjid yang dibangun Nabi Muhammad SAW beserta area Raudhah dan makam Rasulullah SAW, Abu Bakar, serta Umar bin Khattab.</span>
+            </li>
+            <li class="modal-feature-item">
+              <strong style="color: var(--text-primary);">Jabal Rahmah (Arafah), Muzdalifah &amp; Mina</strong>
+              <span style="font-size: var(--text-sm); color: var(--text-body);">Rangkaian lokasi utama puncak ibadah haji: Wukuf di Padang Arafah, mabit di Muzdalifah, dan lontar jumrah di Mina.</span>
+            </li>
+            <li class="modal-feature-item">
+              <strong style="color: var(--text-primary);">Masjid Quba &amp; Jabal Uhud (Madinah)</strong>
+              <span style="font-size: var(--text-sm); color: var(--text-body);">Masjid pertama yang dibangun dalam sejarah Islam serta lokasi ziarah mengenang syuhada Uhud.</span>
+            </li>
+          </ul>
+        `;
+      } else {
+        contentHtml = `
+          <ul class="modal-feature-list">
+            <li class="modal-feature-item">
+              <strong style="color: var(--text-primary);">Apa perbedaan Haji Tamattu, Ifrad, dan Qiran?</strong>
+              <span style="font-size: var(--text-sm); color: var(--text-body);">Tamattu mendahulukan umrah lalu berihram haji (paling umum bagi jemaah Indonesia); Ifrad mendahulukan haji; Qiran menggabungkan niat haji dan umrah sekaligus.</span>
+            </li>
+            <li class="modal-feature-item">
+              <strong style="color: var(--text-primary);">Bagaimana keringanan (rukhsah) bagi jemaah lansia saat thawaf atau lontar jumrah?</strong>
+              <span style="font-size: var(--text-sm); color: var(--text-body);">Jemaah lansia atau risiko tinggi (risti) dapat menggunakan skuter/kursi roda saat thawaf dan sa’i, serta mewakilkan (badal) lontar jumrah apabila tidak mampu secara fisik.</span>
+            </li>
+            <li class="modal-feature-item">
+              <strong style="color: var(--text-primary);">Kapan waktu utama pelaksanaan Wukuf di Arafah?</strong>
+              <span style="font-size: var(--text-sm); color: var(--text-body);">Dimulai sejak tergelincirnya matahari (waktu Dzuhur) tanggal 9 Dzulhijjah hingga terbit fajar tanggal 10 Dzulhijjah.</span>
+            </li>
+          </ul>
+        `;
+      }
+
+      bodyEl.innerHTML = tabsHtml + contentHtml;
+      bodyEl.querySelectorAll('[data-manasik-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          manasikTab = btn.getAttribute('data-manasik-tab');
+          renderManasik();
+        });
+      });
+    };
+    renderManasik();
+    return;
+  }
+
+  if (srv.mode === 'bimas-katolik-hub') {
+    const subModules = [
+      {
+        id: 'errika',
+        name: 'ERRIKA (E-Registrasi Rumah Ibadat Katolik)',
+        desc: 'Pendaftaran dan pemutakhiran data gereja, kapel, dan stasi Katolik di seluruh Indonesia.',
+        url: 'https://errika.kemenag.go.id/login'
+      },
+      {
+        id: 'sipakdo',
+        name: 'SIPAKDO (Sistem PAK Dosen Bimas Katolik)',
+        desc: 'Pengusulan Penilaian Angka Kredit (PAK) dan kenaikan jabatan fungsional dosen pendidikan tinggi Katolik.',
+        url: 'https://sipakdo.kemenag.go.id/'
+      },
+      {
+        id: 'sip2kat',
+        name: 'Layanan SIP2KAT',
+        desc: 'Sistem informasi pembinaan dan pelaporan layanan pendidikan serta penyuluhan Bimas Katolik.',
+        url: 'https://sip2kat.kemenag.go.id'
+      },
+      {
+        id: 'sibandokat',
+        name: 'Layanan SIBANDOKAT',
+        desc: 'Pengajuan dan pemantauan bantuan kelembagaan serta operasional Bimas Katolik.',
+        url: 'https://sibandokat.kemenag.go.id'
+      }
+    ];
+
+    bodyEl.innerHTML = `
+      <p style="font-size: var(--text-sm); color: var(--text-body); margin-bottom: var(--space-4);">${escapeHtml(srv.details)}</p>
+      <ul class="modal-feature-list" style="margin-bottom: var(--space-5);">
+        ${subModules
+          .map(
+            (m) => `
+          <li class="modal-feature-item">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2);">
+              <strong style="font-family: var(--font-heading); color: var(--text-primary);">${escapeHtml(m.name)}</strong>
+              <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="min-height: 36px; font-size: var(--text-xs);">Buka Portal Resmi</a>
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--text-body);">${escapeHtml(m.desc)}</span>
+          </li>
+        `
+          )
+          .join('')}
+      </ul>
+      <div class="sim-notice" style="margin-bottom: var(--space-3);">
+        Atau buat tiket simulasi permohonan Layanan Terpadu Bimas Katolik langsung di prototipe ini:
+      </div>
+      <form id="bimas-katolik-form" class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="bk-module-select">Pilih Sub-Layanan Bimas Katolik</label>
+          <select id="bk-module-select" class="form-input">
+            ${subModules.map((m) => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="bk-org-input">Nama Paroki / Lembaga / Pemohon</label>
+          <input id="bk-org-input" class="form-input" type="text" required placeholder="Contoh: Paroki Katedral / STPKat">
+        </div>
+        <button type="submit" class="btn btn-primary">Catat Tiket Simulasi Bimas Katolik</button>
+      </form>
+      <div id="bk-form-result" style="margin-top: var(--space-3);"></div>
+    `;
+
+    document.getElementById('bimas-katolik-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mod = document.getElementById('bk-module-select').value;
+      const org = document.getElementById('bk-org-input').value.trim();
+      const ticketId = `PSK-${Math.floor(100000 + Math.random() * 900000)}`;
+      addTicket({
+        ticketId,
+        serviceTitle: mod,
+        summary: org,
+        createdAt: new Date().toLocaleString('id-ID')
+      });
+      const resBox = document.getElementById('bk-form-result');
+      if (resBox) {
+        resBox.innerHTML = `
+          <div class="scripture-box">
+            <span class="badge" style="justify-self: start;">Tiket Simulasi Tercatat · ${escapeHtml(ticketId)}</span>
+            <p style="font-size: var(--text-sm); color: var(--text-body);">
+              Permohonan <strong>${escapeHtml(mod)}</strong> atas nama “${escapeHtml(org)}” berhasil dicatat di riwayat lokal.
+            </p>
+          </div>
+        `;
+      }
+      e.target.reset();
+    });
+    return;
+  }
+
+  if (srv.mode === 'asn-recap') {
+    let recapTab = 'bantuan';
+    const renderRecap = () => {
+      const session = getSession();
+      if (!session || session.role !== 'asn') {
+        bodyEl.innerHTML = `
+          <div class="empty-state-box">
+            <h3 style="font-size: var(--text-lg);">Login SSO Pegawai ASN Diperlukan</h3>
+            <p style="font-size: var(--text-sm); color: var(--text-muted); max-width: 46ch;">
+              Rekap Bantuan &amp; Rekap Beasiswa merupakan layanan internal pegawai Kemenag. Masuk dengan 1 klik melalui akun simulasi SSO ASN untuk melihat pratinjau dasbor.
+            </p>
+            <button type="button" id="recap-login-btn" class="btn btn-primary">Masuk Sebagai Pegawai ASN (Simulasi)</button>
+          </div>
+        `;
+        document.getElementById('recap-login-btn')?.addEventListener('click', () => {
+          closeModal();
+          onOpenLogin();
+        });
+        return;
+      }
+
+      const localTickets = getTickets();
+      const filteredTickets = localTickets.filter((t) =>
+        recapTab === 'bantuan'
+          ? t.serviceTitle.toLowerCase().includes('bantuan')
+          : t.serviceTitle.toLowerCase().includes('beasiswa') || t.serviceTitle.toLowerCase().includes('pelatihan')
+      );
+
+      bodyEl.innerHTML = `
+        <div class="sim-notice" style="margin-bottom: var(--space-4);">
+          Pratinjau UI/UX Internal ASN (${escapeHtml(session.name)} · ${escapeHtml(session.identifier)}). Pada versi produksi, kolom bertanda <strong>[DATA REAL API]</strong> tersambung langsung ke basis data Kemenag.
+        </div>
+        <div class="workspace-tabs" role="tablist" aria-label="Pilih jenis rekap internal">
+          <button type="button" class="workspace-tab-btn" role="tab" data-recap-tab="bantuan" aria-selected="${recapTab === 'bantuan'}">Rekap Bantuan</button>
+          <button type="button" class="workspace-tab-btn" role="tab" data-recap-tab="beasiswa" aria-selected="${recapTab === 'beasiswa'}">Rekap Beasiswa</button>
+        </div>
+        <ul class="modal-feature-list" style="margin-bottom: var(--space-4);">
+          <li class="modal-feature-item">
+            <div style="display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap;">
+              <strong style="color: var(--text-primary);">${recapTab === 'bantuan' ? 'Status Penyaluran Bantuan Rumah Ibadah & Lembaga' : 'Status Penyaluran Beasiswa Indonesia Bangkit (BIB)'}</strong>
+              <span class="badge badge-warm">[DATA REAL API]</span>
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--text-body);">
+              ${recapTab === 'bantuan' ? 'Menampilkan ringkasan proposal masuk, verifikasi Kanwil/Pusat, dan realisasi bantuan lintas 6 agama pada koneksi server produksi.' : 'Menampilkan ringkasan pendaftar S1/S2/S3, tahap seleksi administrasi, dan penerima aktif beasiswa Kemenag-LPDP.'}
+            </span>
+          </li>
+        </ul>
+        <h3 style="font-size: var(--text-base); margin-bottom: var(--space-2);">Tiket Simulasi Anda (${filteredTickets.length})</h3>
+        <ul class="modal-feature-list">
+          ${
+            filteredTickets.length === 0
+              ? `<li class="modal-feature-item">Belum ada tiket simulasi ${recapTab === 'bantuan' ? 'Bantuan' : 'Beasiswa'} yang dibuat di browser ini. Coba ajukan lewat kartu layanan terkait untuk melihatnya tercatat otomatis di sini.</li>`
+              : filteredTickets
+                  .map(
+                    (t) => `
+                  <li class="modal-feature-item">
+                    <div style="display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap;">
+                      <strong style="color: var(--text-primary);">${escapeHtml(t.serviceTitle)}</strong>
+                      <span class="badge">${escapeHtml(t.ticketId)}</span>
+                    </div>
+                    <span style="font-size: var(--text-xs); color: var(--text-muted);">${escapeHtml(t.summary)} · ${escapeHtml(t.createdAt)}</span>
+                  </li>
+                `
+                  )
+                  .join('')
+          }
+        </ul>
+      `;
+
+      bodyEl.querySelectorAll('[data-recap-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          recapTab = btn.getAttribute('data-recap-tab');
+          renderRecap();
+        });
+      });
+    };
+
+    renderRecap();
     return;
   }
 

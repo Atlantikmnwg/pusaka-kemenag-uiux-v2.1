@@ -116,6 +116,9 @@
   --brand-soft-bg: var(--p-teal-50);
   --brand-logo-teal: var(--p-teal-400);
   --brand-logo-indigo: var(--p-indigo-500);
+  --icon-indigo-bg: var(--p-indigo-50);
+  --icon-indigo-fg: var(--p-indigo-700);
+  --icon-indigo-border: var(--p-indigo-200);
 
   --accent-warm-bg: var(--p-amber-100);
   --accent-warm-text: var(--p-amber-800);
@@ -210,6 +213,9 @@
   --brand-soft-bg: var(--p-deep-800);
   --brand-logo-teal: var(--p-teal-400);
   --brand-logo-indigo: var(--p-indigo-500);
+  --icon-indigo-bg: var(--p-indigo-950);
+  --icon-indigo-fg: var(--p-indigo-300);
+  --icon-indigo-border: var(--p-indigo-700);
 
   --accent-warm-bg: var(--p-amber-950);
   --accent-warm-text: var(--p-amber-400);

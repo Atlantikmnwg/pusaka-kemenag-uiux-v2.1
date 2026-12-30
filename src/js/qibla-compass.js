@@ -164,8 +164,9 @@ export function createCompassController({ onHeading, onStatusChange, onFallbackN
 
   function extractCompassSample(event, isAbsoluteStream) {
     if (typeof event.webkitCompassHeading === 'number' && !Number.isNaN(event.webkitCompassHeading)) {
+      const screenAngle = getScreenAngle();
       return {
-        heading: ((event.webkitCompassHeading % 360) + 360) % 360,
+        heading: ((event.webkitCompassHeading + screenAngle) % 360 + 360) % 360,
         source: 'Kompas iOS'
       };
     }
